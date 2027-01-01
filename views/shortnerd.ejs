@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>data</title>
+</head>
+<body>
+    <form action="/url" method="POST">
+        <input type="text" name="url" placeholder="Enter URL">
+        <button type="submit">Shorten URL</button>
+    </form>
+    <h2>Shortened URLs</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Short URL</th>
+                <th>Original URL</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% if (data && data.length > 0) { %>
+                <% data.forEach(function(url) { %>
+                    <tr>
+        <td><a href="/url/<%= url.shortId %>"><%= url.shortId %></a></td>
+                        <td><%= url.redirectURL %></td>
+                    </tr>
+                <% }); %>
+            <% } else { %>
+                <tr>
+                    <td colspan="2">No shortened URLs found.</td>
+                </tr>
+            <% } %>
+        </tbody>
+    </table>
+</body>
+</html>
